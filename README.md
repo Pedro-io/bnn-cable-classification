@@ -1,28 +1,182 @@
-# Nome do projeto
+# BNN Cable Classification
 
-Escreva um ou dois parágrafos resumindo o objetivo do seu projeto. Lembrando que o objeto é desenvolver um sistema inteligente. Você deve mencionar o produto que está sendo desenvolvido, e não o que se espera obter com este produto.
+Projeto de **classificação de imagens de cabos industriais** utilizando **Redes Neurais Binarizadas (Binary Neural Networks – BNN)**, com foco em eficiência computacional, baixo consumo de memória e aplicação em ambientes industriais e edge computing.
 
-## Integrantes
+---
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+## 📌 Visão Geral
 
-## Professor
+Este projeto investiga o uso de **redes neurais profundas com pesos binarizados** para a tarefa de classificação automática de cabos industriais a partir de imagens.  
+A principal motivação é reduzir o custo computacional e o consumo de memória dos modelos, mantendo desempenho competitivo quando comparado a arquiteturas convencionais em ponto flutuante.
 
-* Nome completo do professor (Prof. Hugo Bastos de Paula)
+A abordagem central baseia-se em uma **Wide Residual Network (WRN)** adaptada para o contexto de **binarização de pesos e ativações**, além da comparação com métodos clássicos de extração de características.
 
-## Instruções de utilização
+---
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+## 🎯 Objetivos
 
-## Histórico de versões
+- Desenvolver um classificador de cabos industriais baseado em **Binary Neural Networks**
+- Adaptar e avaliar uma **Wide Residual Network (WRN)** binarizada
+- Comparar redes profundas binarizadas com **descritores clássicos**
+- Avaliar a viabilidade da solução para **aplicações industriais e sistemas embarcados**
+- Analisar embeddings gerados por diferentes abordagens
 
-* 0.1.1
-    * CHANGE: Atualização das documentacoes. Código permaneceu inalterado.
-* 0.1.0
-    * Indução do primeiro modelo do agente inteligente.
-* 0.0.1
-    * Trabalhando na preparação dos dados.
+---
 
+## 🧠 Metodologia
+
+O projeto contempla três frentes principais:
+
+### 🔹 Redes Neurais Binarizadas (BNN)
+
+- Arquitetura baseada em **Wide Residual Network (WRN)**
+- Pesos e ativações binarizados (valores +1 / −1)
+- Inspiração em arquiteturas do tipo **Binary ResNet**
+- Treinamento supervisionado para classificação de imagens
+
+A WRN foi escolhida por:
+- Maior capacidade de representação em comparação a redes muito profundas
+- Melhor estabilidade no treinamento
+- Boa adaptação à binarização dos pesos
+
+---
+
+### 🔹 Extração de Características Clássicas
+
+Além do deep learning binarizado, foram avaliados métodos tradicionais:
+
+- **HOG (Histogram of Oriented Gradients)**
+- **LBP (Local Binary Patterns)**
+
+Esses descritores foram utilizados para:
+- Comparação direta com embeddings aprendidos pela WRN binarizada
+- Avaliação do impacto da aprendizagem profunda na separabilidade das classes
+
+---
+
+### 🔹 Avaliação Experimental
+
+- Análise de **matrizes de confusão**
+- Visualização de **embeddings**
+- Comparação de desempenho entre:
+  - WRN binarizada
+  - HOG
+  - LBP
+
+---
+
+## 📂 Estrutura do Repositório
+
+```text
+bnn-cable-classification/
+├── docs/
+│   ├── Relatorio_final.pdf
+│   ├── document/
+│   │   └── main.tex
+│   ├── imagens/
+│   │   ├── Plot_embeddings.png
+│   │   └── matriz de confusão por embedding.png
+│   └── references/
+│       └── Referencias.md
+├── src/
+│   ├── treinamento.ipynb
+│   ├── melhor_modelo.pth
+│   ├── Embeddings/
+│   │   ├── Avaliação_embeddings.ipynb
+│   │   ├── Binary ResNet Embeddings.py
+│   │   └── Extracao_HOG_LBP.py
+│   └── __init__.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## ⚙️ Requisitos
+As dependências do projeto estão listadas em requirements.txt.
+
+Principais bibliotecas utilizadas:
+
+Python 3.8+
+
+PyTorch
+
+NumPy
+
+OpenCV
+
+Scikit-learn
+
+Matplotlib
+
+### Instalação das dependências
+
+```bash
+pip install -r requirements.txt
+```
+---
+
+## 🚀 Como Executar
+
+🔹 Treinamento da WRN Binarizada
+Abra o notebook de treinamento:
+
+```bash
+src/treinamento.ipynb
+```
+Neste notebook é possível:
+
+- Configurar a arquitetura da Wide Residual Network binarizada
+
+- Treinar o modelo
+
+- Salvar o melhor modelo treinado (melhor_modelo.pth)
+
+🔹 Extração e Avaliação de Embeddings
+Para análise comparativa dos embeddings:
+
+```bash
+src/Embeddings/Avaliação_embeddings.ipynb
+```
+Esse processo inclui:
+
+- Extração de embeddings da WRN binarizada
+
+- Extração de descritores HOG e LBP
+
+- Avaliação da separabilidade das classes
+
+---
+
+## 📊 Resultados
+Os resultados experimentais incluem:
+
+- Matrizes de confusão
+
+- Visualização de embeddings
+
+- Comparação entre WRN binarizada e métodos clássicos
+
+Todos os resultados e análises detalhadas estão descritos no relatório final:
+
+📄 docs/Relatorio_final.pdf
+
+---
+
+## 📈 Trabalhos Futuros
+- Avaliação do modelo em hardware embarcado (edge devices)
+
+- Comparação com redes quantizadas (INT8)
+
+- Testes com diferentes larguras da WRN
+
+- Expansão do dataset de cabos industriais
+
+- Otimização para inferência em tempo real
+
+## 📝 Referências
+As referências bibliográficas utilizadas no projeto estão disponíveis em:
+
+```text
+docs/references/Referencias.md
+```
