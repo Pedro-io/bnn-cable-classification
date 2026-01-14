@@ -180,3 +180,30 @@ As referências bibliográficas utilizadas no projeto estão disponíveis em:
 ```text
 docs/references/Referencias.md
 ```
+## 🛠️ Tecnologias Utilizadas
+
+Este projeto foi desenvolvido utilizando as seguintes tecnologias, bibliotecas e ferramentas:
+
+### 🔹 Linguagem e Ambiente
+- **Python 3.8+** – Linguagem principal para desenvolvimento e experimentação
+- **Jupyter Notebook** – Execução interativa dos experimentos e análises
+
+### 🔹 Deep Learning e Redes Neurais
+- **PyTorch** – Framework principal para implementação e treinamento das redes neurais
+- **Binary Neural Networks (BNN)** – Redes neurais com pesos e ativações binarizados
+- **Wide Residual Network (WRN)** – Arquitetura base adaptada para binarização
+
+### 🔹 Visão Computacional
+- **OpenCV** – Pré-processamento e manipulação de imagens
+- **HOG (Histogram of Oriented Gradients)** – Extração de características clássicas
+- **LBP (Local Binary Patterns)** – Descritor de textura para análise comparativa
+
+### 🔹 Análise e Avaliação
+- **NumPy** – Operações numéricas e manipulação de dados
+- **Scikit-learn** – Avaliação de modelos, métricas e análise de embeddings
+- **Matplotlib** – Visualização de resultados, matrizes de confusão e embeddings
+
+### 🔹 Versionamento e Documentação
+- **Git & GitHub** – Controle de versão e hospedagem do projeto
+- **LaTeX** – Escrita e formatação do relatório acadêmico final
+
